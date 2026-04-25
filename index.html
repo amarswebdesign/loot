@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro Earning UI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+body{
+  background:linear-gradient(180deg,#eef2f7,#dbeafe);
+}.wrapper{ max-width:420px; margin:20px auto; border-radius:25px; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,0.15); background:#fff; }
+
+.header{ background:linear-gradient(135deg,#3b82f6,#60a5fa); padding:30px 20px; color:#fff; } .header h1{font-size:26px;font-weight:600;} .header p{opacity:0.9;margin-top:5px;font-size:14px;}
+
+.tabs{ display:flex; margin:15px; background:#eef2f7; border-radius:20px; padding:5px; } .tab{ flex:1; text-align:center; padding:10px; border-radius:20px; font-weight:500; color:#6b7280; cursor:pointer; } .active{ background:#fff; color:#3b82f6; box-shadow:0 5px 15px rgba(0,0,0,0.1); }
+
+.form{ padding:20px; } .label{ font-size:12px; color:#6b7280; margin-bottom:5px; } .input-box{ display:flex; align-items:center; background:#f1f5f9; border-radius:15px; padding:12px; margin-bottom:15px; } .input-box span{ font-size:12px; color:#3b82f6; margin-right:10px; } .input-box input{ border:none; outline:none; background:transparent; flex:1; }
+
+.btn{ width:100%; padding:15px; border:none; border-radius:15px; background:linear-gradient(90deg,#3b82f6,#2563eb); color:#fff; font-size:16px; font-weight:600; box-shadow:0 10px 25px rgba(59,130,246,0.4); cursor:pointer; }
+
+.footer{ text-align:center; padding:15px; color:#6b7280; font-size:13px; }
+
+/* BONUS */ .modal{ position:fixed; inset:0; background:rgba(0,0,0,0.6); display:none; align-items:center; justify-content:center; } .modal-box{ width:300px; background:#fff; border-radius:20px; padding:25px; text-align:center; animation:zoom 0.3s; } @keyframes zoom{ from{transform:scale(0.7);opacity:0;}to{transform:scale(1);opacity:1;} } .modal-box h2{font-size:22px;color:#111;} .modal-box p{color:#6b7280;margin:10px 0;}
+
+/* CHANNEL */ .channel{ display:none; padding:20px; } .link{ display:flex; justify-content:space-between; background:#f1f5f9; padding:12px; border-radius:12px; margin-bottom:10px; } .join{ background:#22c55e; border:none; padding:8px 12px; border-radius:8px; color:#fff; }
+
+</style>
+</head>
+<body><div class="wrapper" id="auth">
+  <div class="header">
+    <h1>Welcome</h1>
+    <p>Please authenticate to continue</p>
+  </div>  <div class="tabs">
+    <div class="tab active" onclick="showRegister()">Register</div>
+    <div class="tab" onclick="showLogin()">Login</div>
+  </div>  <div class="form" id="register">
+    <div class="label">PROFILE PHONE NUMBER</div>
+    <div class="input-box"><span>IN +91</span><input placeholder="Enter phone number"></div>
+    <div class="label">SECURE PASSWORD</div>
+    <div class="input-box"><input placeholder="Create password"></div>
+    <div class="input-box"><input placeholder="Confirm password"></div>
+    <button class="btn" onclick="openBonus()">Register Account</button>
+  </div>  <div class="form" id="login" style="display:none;">
+    <div class="label">REGISTERED PHONE</div>
+    <div class="input-box"><span>IN +91</span><input placeholder="Enter phone number"></div>
+    <div class="label">PASSWORD</div>
+    <div class="input-box"><input placeholder="Enter password"></div>
+    <button class="btn" onclick="openBonus()">Sign In</button>
+  </div>  <div class="footer">Customer Service</div>
+</div><div class="modal" id="bonus">
+  <div class="modal-box">
+    <h2>₹77 - ₹777</h2>
+    <p>Free Bonus Reward</p>
+    <button class="btn" onclick="showChannel()">Get It Now</button>
+  </div>
+</div><div class="wrapper channel" id="channel">
+  <h3>Join Channels</h3>
+  <div class="link"><span>Channel 1</span><a href="https://t.me/+oU-QbbREjx81NzE1"><button class="join">Join</button></a></div>
+  <div class="link"><span>Channel 2</span><a href="https://t.me/+oU-QbbREjx81NzE1"><button class="join">Join</button></a></div>
+  <div class="link"><span>Channel 3</span><a href="https://t.me/+oU-QbbREjx81NzE1"><button class="join">Join</button></a></div>
+  <div class="link"><span>Channel 4</span><a href="https://t.me/+oU-QbbREjx81NzE1"><button class="join">Join</button></a></div>
+  <div class="link"><span>Channel 5</span><a href="https://t.me/+oU-QbbREjx81NzE1"><button class="join">Join</button></a></div>
+</div><script>
+function showRegister(){document.getElementById('register').style.display='block';document.getElementById('login').style.display='none';}
+function showLogin(){document.getElementById('register').style.display='none';document.getElementById('login').style.display='block';}
+function openBonus(){document.getElementById('bonus').style.display='flex';}
+function showChannel(){document.getElementById('bonus').style.display='none';document.getElementById('auth').style.display='none';document.getElementById('channel').style.display='block';}
+</script></body>
+</html>
